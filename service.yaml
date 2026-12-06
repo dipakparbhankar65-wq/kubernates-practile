@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: website-service
 spec:
-  type: LoadBalancer
+  type: Nodeport
   selector:
     app: website
   ports:
