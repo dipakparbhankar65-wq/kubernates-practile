@@ -4,230 +4,158 @@ metadata:
   name: website-content
 data:
   index.html: |
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>My Cloud Portfolio</title>
-      <style>
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-          scroll-behavior: smooth;
-        }
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Cars - Online Showroom</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
+header{background:#101827;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:#38bdf8}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{background:linear-gradient(120deg,#101827,#164e63);color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero p{font-size:17px;color:#dbeafe}
+.hero button,.add{background:#0284c7;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;margin-top:18px;font-weight:bold}
+.container{max-width:1200px;margin:35px auto;padding:0 20px}
+.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:22px}
+input{padding:12px;border:1px solid #ccc;border-radius:7px;width:240px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #00000012}
+.card img{width:100%;height:180px;object-fit:cover}
+.info{padding:17px}
+.info h3{margin-bottom:8px}
+.price{font-size:21px;color:#0284c7;font-weight:bold;margin:10px 0}
+.info p{color:#64748b;font-size:14px}
+.add{width:100%;margin-top:12px}
+.cart{background:white;padding:22px;border-radius:12px;margin-top:40px;box-shadow:0 3px 14px #00000012}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
+.remove{color:#dc2626;background:none;border:0;cursor:pointer}
+.total{font-size:23px;font-weight:bold;margin-top:20px}
+.delivery{margin-top:15px;color:#047857;font-weight:bold}
+.checkout{background:#0f172a;color:white;padding:12px 22px;border:0;border-radius:7px;cursor:pointer;margin-top:15px}
+footer{text-align:center;background:#101827;color:white;padding:25px;margin-top:45px}
+@media(max-width:600px){.hero h1{font-size:30px}nav a{margin-left:8px}}
+</style>
+</head>
+<body>
 
-        body {
-          font-family: Arial, sans-serif;
-          background: #080d1a;
-          color: white;
-          line-height: 1.6;
-        }
+<header>
+<div class="logo">🚘 DREAM CARS</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#cars">Cars</a>
+<a href="#cart">Cart 🛒 <span id="count">0</span></a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
 
-        header {
-          padding: 22px 8%;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          background: #10182b;
-          position: sticky;
-          top: 0;
-        }
+<section class="hero" id="home">
+<h1>Find Your Dream Car</h1>
+<p>Explore premium cars at amazing prices.</p>
+<button onclick="document.getElementById('cars').scrollIntoView()">Explore Cars</button>
+</section>
 
-        .logo {
-          color: #38bdf8;
-          font-size: 24px;
-          font-weight: bold;
-        }
+<div class="container" id="cars">
+<div class="heading">
+<h2>🚗 Our Latest Cars</h2>
+<input type="text" id="search" placeholder="Search your car..." oninput="showCars()">
+</div>
+<div class="cars" id="carList"></div>
 
-        nav a {
-          color: white;
-          text-decoration: none;
-          margin-left: 22px;
-        }
+<section class="cart" id="cart">
+<h2>🛒 Your Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<div class="total">Total: ₹<span id="total">0</span></div>
+<div class="delivery" id="delivery"></div>
+<button class="checkout" onclick="checkout()">Proceed to Checkout</button>
+</section>
+</div>
 
-        nav a:hover {
-          color: #38bdf8;
-        }
+<footer id="contact">
+<h3>🚘 DREAM CARS</h3>
+<p>Find your dream car with us.</p>
+<p>Contact: dreamcars@example.com</p>
+<p>© 2026 Dream Cars. Demo Website.</p>
+</footer>
 
-        .hero {
-          min-height: 520px;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-          padding: 60px 20px;
-          background: radial-gradient(circle, #172b50, #080d1a 70%);
-        }
+<script>
+const cars=[
+{name:"Mahindra Thar",price:1100000,img:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700",type:"SUV"},
+{name:"BMW 3 Series",price:7200000,img:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700",type:"Luxury"},
+{name:"Mercedes C-Class",price:6500000,img:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700",type:"Luxury"},
+{name:"Audi R8",price:25000000,img:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=700",type:"Sports"},
+{name:"Porsche 911",price:20000000,img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700",type:"Sports"},
+{name:"Range Rover",price:25000000,img:"https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700",type:"SUV"},
+{name:"Toyota Fortuner",price:3500000,img:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700",type:"SUV"},
+{name:"Lamborghini",price:40000000,img:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=700",type:"Sports"},
+{name:"Hyundai Creta",price:1100000,img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700",type:"SUV"},
+{name:"Tesla Model S",price:8000000,img:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700",type:"Electric"}
+];
 
-        .hero h1 {
-          font-size: clamp(36px, 7vw, 65px);
-          margin-bottom: 15px;
-        }
+let cart=[];
 
-        .hero h1 span {
-          color: #38bdf8;
-        }
+function money(n){return n.toLocaleString("en-IN")}
 
-        .hero p {
-          color: #b8c5d9;
-          font-size: 19px;
-          max-width: 650px;
-        }
+function showCars(){
+const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("carList").innerHTML=cars.map((c,i)=>
+({c,i})).filter(x=>x.c.name.toLowerCase().includes(q)).map(({c,i})=>`
+<div class="card">
+<img src="${c.img}" alt="${c.name}" onerror="this.src='https://placehold.co/600x350?text=Car'">
+<div class="info">
+<h3>${c.name}</h3>
+<p>${c.type} | Premium Car</p>
+<div class="price">₹${money(c.price)}</div>
+<p>Estimated delivery: 15-30 days after booking</p>
+<button class="add" onclick="addCart(${i})">Add to Cart 🛒</button>
+</div></div>`).join("");
+}
 
-        .btn {
-          display: inline-block;
-          margin-top: 28px;
-          padding: 13px 28px;
-          background: #0284c7;
-          color: white;
-          border-radius: 8px;
-          text-decoration: none;
-        }
+function addCart(i){
+cart.push(i);
+showCart();
+}
 
-        section {
-          padding: 65px 8%;
-          text-align: center;
-        }
+function removeCart(index){
+cart.splice(index,1);
+showCart();
+}
 
-        section h2 {
-          font-size: 34px;
-          margin-bottom: 30px;
-          color: #38bdf8;
-        }
+function showCart(){
+document.getElementById("count").textContent=cart.length;
+let total=0;
+if(!cart.length){
+document.getElementById("cartItems").innerHTML="Your cart is empty.";
+document.getElementById("delivery").textContent="";
+}else{
+document.getElementById("cartItems").innerHTML=cart.map((i,n)=>{
+total+=cars[i].price;
+return `<div class="cart-item">
+<span>${cars[i].name} - ₹${money(cars[i].price)}</span>
+<button class="remove" onclick="removeCart(${n})">Remove ✖</button>
+</div>`;
+}).join("");
+document.getElementById("delivery").textContent="Estimated delivery: 15-30 days after booking confirmation.";
+}
+document.getElementById("total").textContent=money(total);
+}
 
-        .about {
-          max-width: 750px;
-          margin: auto;
-          color: #cbd5e1;
-        }
+function checkout(){
+if(!cart.length){alert("Please add a car to your cart first!");return;}
+const name=prompt("Enter your name:");
+if(!name)return;
+const today=new Date();
+today.setDate(today.getDate()+21);
+alert("Thank you "+name+"! Demo order placed. Estimated delivery: "+today.toDateString()+". No real booking or payment was made.");
+}
 
-        .cards {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-          gap: 20px;
-        }
-
-        .card {
-          background: #131f35;
-          padding: 28px 18px;
-          border: 1px solid #263a59;
-          border-radius: 12px;
-          transition: 0.3s;
-        }
-
-        .card:hover {
-          transform: translateY(-7px);
-          border-color: #38bdf8;
-        }
-
-        .card h3 {
-          color: #38bdf8;
-          margin-bottom: 10px;
-        }
-
-        .card p {
-          color: #bdc9dc;
-        }
-
-        footer {
-          padding: 25px;
-          text-align: center;
-          background: #10182b;
-          color: #94a3b8;
-        }
-
-        @media (max-width: 600px) {
-          header {
-            flex-direction: column;
-            gap: 12px;
-          }
-
-          nav a {
-            margin: 0 7px;
-            font-size: 14px;
-          }
-        }
-      </style>
-    </head>
-
-    <body>
-      <header>
-        <div class="logo">MyPortfolio.</div>
-        <nav>
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-        </nav>
-      </header>
-
-      <div class="hero" id="home">
-        <h1>Hello, I'm <span>Dipak</span></h1>
-        <p>Aspiring Cloud & DevOps Engineer</p>
-        <p>Learning AWS, Linux, Docker and Kubernetes
-        by building real-world projects.</p>
-        <a class="btn" href="#projects">Explore My Projects</a>
-      </div>
-
-      <section id="about">
-        <h2>About Me</h2>
-        <p class="about">
-          Welcome to my portfolio! I am a Computer Science graduate
-          passionate about Cloud Computing and DevOps.
-          I enjoy learning new technologies and building
-          practical projects using AWS and Kubernetes.
-        </p>
-      </section>
-
-      <section id="skills">
-        <h2>My Skills</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>Linux</h3>
-            <p>Linux commands and server basics</p>
-          </div>
-          <div class="card">
-            <h3>AWS</h3>
-            <p>EC2, S3 and EKS fundamentals</p>
-          </div>
-          <div class="card">
-            <h3>Docker</h3>
-            <p>Containers and Docker images</p>
-          </div>
-          <div class="card">
-            <h3>Kubernetes</h3>
-            <p>Pods, Deployments and Services</p>
-          </div>
-          <div class="card">
-            <h3>Git & GitHub</h3>
-            <p>Version control and repositories</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h2>My Projects</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>Docker Website</h3>
-            <p>Website hosted using Nginx container.</p>
-          </div>
-          <div class="card">
-            <h3>AWS EKS Website</h3>
-            <p>Website deployed using Kubernetes on AWS EKS.</p>
-          </div>
-          <div class="card">
-            <h3>Linux Practice</h3>
-            <p>Learning Linux administration and commands.</p>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <p>Made with passion by Dipak | Cloud & DevOps Learner</p>
-      </footer>
-    </body>
-    </html>
+showCars();
+showCart();
+</script>
+</body>
+</html>
