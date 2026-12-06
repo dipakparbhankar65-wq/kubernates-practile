@@ -1,1 +1,17 @@
-
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: website-content
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>My Website</title>
+    </head>
+    <body>
+      <h1>Welcome to My Website!</h1>
+      <h2>Learning AWS and Kubernetes</h2>
+      <p>My first application on AWS EKS.</p>
+    </body>
+    </html>
