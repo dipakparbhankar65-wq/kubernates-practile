@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: nginx
+        template
+          metadata:
+            labels:
+              apps: nginx
+              spec
+              containers:
+                - name: nginx-container
+                image: nginx
+                ports:
+                  - containerPort: 80
+                  resources:
+                    request:
+                      cpu: 100m
+                      memory: 128Mi
+                      limits:
+                        cpu: 200m
+                        memory: 256Mi
